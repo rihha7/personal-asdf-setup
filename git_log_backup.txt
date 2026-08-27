@@ -1,0 +1,92 @@
+
+[7;38;2;184;134;11mcc2105b[m | [1;33mcommit cc2105ba3feb710df19cb3ef1e8aecf5c542262e[m
+-------------
+ [1;31mAuthor[m: dev <riha7@local>
+ [1;36mDate[m:   Mon 24 Aug 2026 (20:14)
+
+[1;32m🚀 chore: run final checks, final refactor, add README[m
+   - Run final tests and checks.
+   - Re-install `pynvim` after a successful python update for nvim healthcheck provider support (wilder).
+   - Improve `sleep` timing and messages for better readability.
+   - Add README.md
+   
+
+
+[7;38;2;184;134;11m13736c1[m | [1;33mcommit 13736c10175f8482442f65642bfbb1952f5fa822[m
+-------------
+ [1;31mAuthor[m: dev <riha7@local>
+ [1;36mDate[m:   Wed 19 Aug 2026 (13:52)
+
+[1;32m🚀 fix: cleaning up any syntax errors, then running my first test![m
+   - Fixed any syntax errors first.
+   - Minor refactoring for readability.
+   - Ran initial test and fixed a few bugs found during testing.
+   
+
+
+[7;38;2;184;134;11m9d159c6[m | [1;33mcommit 9d159c6e2d75cf5a4c275a2d8202f174da439f2d[m
+-------------
+ [1;31mAuthor[m: dev <riha7@local>
+ [1;36mDate[m:   Tue 18 Aug 2026 (13:44)
+
+[1;32m✨ feat: added titles and pauses to inform user of next step[m
+   - Shorten `update_version` (in `asdf-update.sh`) again by creating helper: `install_latest_release` (in `asdf-update-helpers.sh`).
+   - Add instructions and `sleep` pauses for readability.
+   
+
+
+[7;38;2;184;134;11m91328b1[m | [1;33mcommit 91328b13c9c7c9d4c5b8e55118779109dff6b9c9[m
+-------------
+ [1;31mAuthor[m: dev <riha7@local>
+ [1;36mDate[m:   Sun 16 Aug 2026 (13:54)
+
+[1;32m⚙️ refactor: create helper functions for `update_version`[m
+   - log all output messages in `FEEDBACK` to inform user at the end
+   - shorten `update_version` (in `asdf-update.sh`) by creating helpers: `get_current_version`, `get_latest_version` and `uninstall_current_version` (in `asdf-update-helpers.sh`).
+   
+
+
+[7;38;2;184;134;11m9d5fe68[m | [1;33mcommit 9d5fe6887354ff9d0a573084df90f4e73538fef0[m
+-------------
+ [1;31mAuthor[m: dev <riha7@local>
+ [1;36mDate[m:   Sat 15 Aug 2026 (13:54)
+
+[1;32m🔧 fix: checking users existing version before updating...[m
+   - Removed conversion from `erlang` to `erl` in `asdf-setup.sh` (main).
+   - Use `command -v "$pkg"` instead to check for an existing release in `asdf-update.sh` (helper).
+   - Fix conditions in `asdf-update.sh` (helper).
+   
+
+
+[7;38;2;184;134;11m5556a75[m | [1;33mcommit 5556a759854e4faae1883937020277abc832f696[m
+-------------
+ [1;31mAuthor[m: dev <riha7@local>
+ [1;36mDate[m:   Fri 14 Aug 2026 (23:21)
+
+[1;32m🔍 wip: Checking users existing version before updating...[m
+   - Convert any 'erlang' in PACKAGES to 'erl'... (main: asdf-setup.sh)
+   - Check if user has existing version before getting current version as .tool-versions can give false positive (helper: asdf-update)
+   - Get latest version using regex (helper: asdf-update)
+   - Get latest version for 'elixir' using a regex that relies on an existing erlang version (helper: asdf-update)
+   
+
+
+[7;38;2;184;134;11m7ce1b53[m | [1;33mcommit 7ce1b53eec2a8b336fd18a21196842575d2a8fa6[m
+-------------
+ [1;31mAuthor[m: dev <riha7@local>
+ [1;36mDate[m:   Thu 13 Aug 2026 (19:54)
+
+[1;32m🚀 wip: Initialise project structure and helpers...[m
+   - Add initial skeleton for asdf-setup.sh (main script).
+   - Add initial skeleton for asdf-install.sh (helper: adds plugins).
+   - Add initial skeleton for asdf-update.sh (helper: updates plugin release to latest).
+   
+
+
+[7;38;2;184;134;11mfd63294[m | [1;33mcommit fd632943cdfa7e834844e4c64c110d33dd52f929[m
+-------------
+ [1;31mAuthor[m: dev <riha7@local>
+ [1;36mDate[m:   Sun 09 Aug 2026 (11:34)
+
+[1;32mfirst-commit[m
+   
