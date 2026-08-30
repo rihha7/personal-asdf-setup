@@ -18,7 +18,8 @@ get_current_version() {
 
     if [[ -n "$location" ]]; then
         if [[ "$pkg" == "java" ]]; then
-            read -r _ current_version <<< "$(javac -version)"
+            read -r _ current_version <<< "$(javac -version  2>/dev/null)"
+            [[ -n $current_version ]] && current_version="openjdk-$current_version"
         else
             read -r _ current_version <<< "$(grep "$pkg" "$tool_versions")"
         fi
@@ -66,6 +67,9 @@ uninstall_current_version() {
     if asdf uninstall "$pkg" "$current" 2>/dev/null; then
         echo "[SUCCESS] Successfully removed \"$pkg\" (v$current)! ✅"
         FEEDBACK+=("[SUCCESS] Successfully removed \"$pkg\" (v$current)! ✅")
+    else
+        printf "\n[ERROR] Unable to uninstall \"%s\" %s ❌\n        Was it installed using asdf?\n" "$pkg" "$current"
+        FEEDBACK+=("[ERROR] Unable to uninstall \"$pkg\" $current! Was it installed using asdf? ❌")
     fi
 
     return 0
@@ -101,6 +105,14 @@ install_latest_release() {
             python -m pip uninstall -y pynvim
             echo
             python -m pip install --user pynvim
+        fi
+
+        if [[ "$pkg" == "elixir" ]]; then
+            sleep 0.8
+            printf "\n[INFO] Allowing mix to install Hex package manager locally...\n"
+            FEEDBACK+=("[INFO] Attempted to install Hex package manager locally. Was it successful? ❔❓")
+
+            mix local.hex --force && mix local.rebar --force
         fi
 
         [[ "$pkg" == "java" ]] && FEEDBACK+=("[WARN] After a java update/install, you must manually restart the shell. 🚨❗")

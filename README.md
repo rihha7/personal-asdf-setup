@@ -22,6 +22,8 @@ Script to install and update asdf plugins to latest release.
 3. If installing a **`java`** release, restart shell or reload your shell config using **`source ~/.zshrc`** (zsh users) / **`source ~/.bashrc`** (bash).
 
 ## Supported Plugins
+> Note: for **`java`**, only **`openjdk-<version>`** releases are installed/ updated.
+
 Plugins are supported when plugin name is **IDENTICAL** to name required for `command -v <plugin>`.
 
 For example:
