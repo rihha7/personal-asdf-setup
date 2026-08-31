@@ -113,6 +113,7 @@ install_latest_release() {
             FEEDBACK+=("[INFO] Attempted to install Hex package manager locally. Was it successful? ❔❓")
 
             mix local.hex --force && mix local.rebar --force
+            mix archive.install hex phx_new --force # needed to use command `mix phx.new` to create new Phoenix projects.
         fi
 
         [[ "$pkg" == "java" ]] && FEEDBACK+=("[WARN] After a java update/install, you must manually restart the shell. 🚨❗")
